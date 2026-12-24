@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F2F9F4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="다육수첩" />
+  <title>다육수첩 · 나만의 식물 관리 사전</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #F2F9F4;
+      --surface: #FFFFFF;
+      --surface-warm: #FFFDF8;
+      --surface-mint: #E6F4EA;
+      --primary: #4B7456;
+      --primary-dark: #385941;
+      --primary-soft: #DCEEE1;
+      --accent-blush: #E48A82;
+      --accent-blush-bg: #FFF1F0;
+      --text: #243428;
+      --text-sub: #5F7365;
+      --text-muted: #889B8D;
+      --border: #DFECE2;
+      --shadow-sm: 0 2px 8px rgba(56, 89, 65, 0.06);
+      --shadow-md: 0 8px 24px rgba(56, 89, 65, 0.09);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E7F1EA;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+      box-shadow: 0 0 40px rgba(36, 52, 40, 0.08);
+    }
+
+    /* Header */
+    .header {
+      padding: calc(16px + env(safe-area-inset-top)) 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .brand-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--primary-dark);
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--primary-dark);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Sticky Search */
+    .search-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(242, 249, 244, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 8px 18px 10px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 42px 0 42px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(75, 116, 86, 0.14);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-mint);
+      color: var(--primary-dark);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.show {
+      display: flex;
+    }
+
+    /* Autocomplete Dropdown */
+    .autocomplete-list {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 40;
+      display: none;
+    }
+
+    .autocomplete-list.show {
+      display: block;
+    }
+
+    .auto-item {
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #F0F6F2;
+    }
+
+    .auto-item:last-child {
+      border-bottom: none;
+    }
+
+    .auto-item:active, .auto-item:hover {
+      background: #F6FBF7;
+    }
+
+    .auto-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .auto-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .auto-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .auto-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface-mint);
+      padding: 4px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .auto-empty {
+      padding: 18px 15px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* Category Pills */
+    .chips-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 18px 10px;
+      scrollbar-width: none;
+    }
+
+    .chips-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(75, 116, 86, 0.22);
+    }
+
+    /* Season Banner */
+    .season-banner {
+      margin: 2px 18px 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFFDF7 0%, #EEF7F0 100%);
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .season-emoji {
+      font-size: 20px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .season-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
+    .season-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    /* Main Content Container */
+    .content {
+      padding: 0 18px;
+    }
+
+    .section-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 2px 10px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* Plant List Grid */
+    .plant-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .plant-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 13px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      position: relative;
+    }
+
+    .plant-card:active {
+      transform: scale(0.97);
+      border-color: var(--primary);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .card-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .fav-mini {
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .card-alias {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--surface-mint);
+      color: var(--primary-dark);
+    }
+
+    .badge.diff-입문 { background: #E8F5E9; color: #2E7D32; }
+    .badge.diff-보통 { background: #FFF8E1; color: #B26A00; }
+    .badge.diff-주의 { background: #FFEBEE; color: #C62828; }
+
+    .water-pill {
+      font-size: 11px;
+      color: #2B7A9E;
+      background: #EAF6FC;
+      padding: 3px 7px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-top: 2px;
+      display: inline-block;
+    }
+
+    /* Detail View */
+    .detail-view {
+      display: none;
+      padding: 0 18px;
+      animation: fadeUp 0.18s ease;
+    }
+
+    .detail-view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 12px;
+    }
+
+    .back-btn {
+      border: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--primary-dark);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fav-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fav-btn.active {
+      background: var(--accent-blush-bg);
+      border-color: #F4C4C0;
+      color: #C9534B;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .hero-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .hero-eng {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    .hero-summary {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .alias-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .alias-chip {
+      font-size: 11.5px;
+      background: #F4F7F5;
+      color: var(--text-sub);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* My Pot Tracker Card */
+    .pot-card {
+      background: var(--surface-warm);
+      border: 1.5px solid #E9E2D4;
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+    }
+
+    .pot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pot-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pot-sub {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .water-btn {
+      border: none;
+      background: #3B8EA5;
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(59, 142, 165, 0.24);
+    }
+
+    .water-btn:active {
+      transform: scale(0.96);
+    }
+
+    .memo-input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1.5px solid #E5E1D8;
+      background: #FFFFFF;
+      font-size: 13px;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+      resize: none;
+    }
+
+    .memo-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Care 2x2 Grid */
+    .care-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .care-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .care-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .care-val {
+      font-size: 12.8px;
+      line-height: 1.48;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    /* Info Sections */
+    .info-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .season-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .season-row {
+      background: #F7FBF8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #E7F2EA;
+    }
+
+    .season-row strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .season-row span {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .caution-card {
+      background: #FFF9F8;
+      border: 1.5px solid #F6D8D5;
+    }
+
+    .caution-card h3 {
+      color: #B84A42;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 38, 29, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      background: #FAFCFB;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-full {
+      flex: 1;
+      height: 44px;
+      border-radius: 13px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: #EEF3EF;
+      color: var(--text-sub);
+    }
+
+    .btn-save {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1.5px dashed var(--border);
+      color: var(--text-sub);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(36, 52, 40, 0.92);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 22px;
+      padding: 0 18px;
+    }
+
+    .delete-custom-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 11px;
+      border-radius: 13px;
+      border: 1.5px solid #F2C9C6;
+      background: #FFF5F4;
+      color: #C04840;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand" id="brandHomeBtn" title="처음으로">
+        <div class="brand-logo-wrap">
+          <img src="./assets/logo.png" alt="다육수첩 로고" class="brand-logo" />
+        </div>
+        <div class="brand-text">
+          <h1>다육수첩</h1>
+          <p>나만의 다육·식물 관리 사전</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="exportBtn" title="JSON 내보내기">JSON</button>
+        <button class="icon-btn primary" id="openAddModalBtn">+ 추가</button>
+      </div>
+    </header>
+
+    <!-- Sticky Search -->
+    <div class="search-sticky">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="식물 이름·초성 검색 (예: 제ㄹ, ㅈㄹㄴ, 돈나무)"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        />
+        <button class="clear-btn" id="clearSearchBtn" aria-label="검색어 지우기">×</button>
+        <div class="autocomplete-list" id="autocompleteList"></div>
+      </div>
+    </div>
+
+    <!-- Home View -->
+    <main id="homeView">
+      <div class="chips-row" id="categoryChips"></div>
+      <div class="season-banner" id="seasonBanner"></div>
+      <div class="content">
+        <div class="section-meta">
+          <span id="listTitle">전체 식물</span>
+          <span id="listCount">0종</span>
+        </div>
+        <div class="plant-grid" id="plantGrid"></div>
+      </div>
+      <div class="footer-note">내 화분 기록·메모·추가 식물은 내 기기에 안전하게 자동 저장됩니다.</div>
+    </main>
+
+    <!-- Detail View -->
+    <section id="detailView" class="detail-view"></section>
+  </div>
+
+  <!-- Add Custom Plant Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>새 식물 직접 추가하기</h2>
+        <button class="icon-btn" id="closeAddModalBtn">닫기</button>
+      </div>
+      <form id="addPlantForm">
+        <div class="form-group">
+          <label>식물 이름 *</label>
+          <input type="text" id="fName" required placeholder="예: 오팔리나" />
+        </div>
+        <div class="form-group">
+          <label>별칭 (쉼표로 구분)</label>
+          <input type="text" id="fAliases" placeholder="예: 핑크오팔, 그랍토베리아" />
+        </div>
+        <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label>분류</label>
+            <select id="fCategory">
+              <option value="국민다육">국민다육</option>
+              <option value="하월시아">하월시아</option>
+              <option value="아프리카·구근">아프리카·구근</option>
+              <option value="허브·꽃">허브·꽃</option>
+            </select>
+          </div>
+          <div>
+            <label>난이도</label>
+            <select id="fDifficulty">
+              <option value="입문">입문</option>
+              <option value="보통">보통</option>
+              <option value="주의">주의</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>한 줄 요약</label>
+          <input type="text" id="fSummary" placeholder="예: 파스텔 핑크빛 백분이 예쁜 통통한 다육이" />
+        </div>
+        <div class="form-group">
+          <label>☀️ 햇빛</label>
+          <input type="text" id="fSunlight" placeholder="예: 충분한 햇빛과 일교차" />
+        </div>
+        <div class="form-group">
+          <label>💧 물주기</label>
+          <input type="text" id="fWatering" placeholder="예: 흙이 완전히 마르고 아랫잎이 말랑할 때 관수" />
+        </div>
+        <div class="form-group">
+          <label>🌬️ 온도·통풍</label>
+          <input type="text" id="fTempAir" placeholder="예: 10~25℃ · 통풍 양호" />
+        </div>
+        <div class="form-group">
+          <label>🪴 흙 배합</label>
+          <input type="text" id="fSoil" placeholder="예: 마사토 7 : 배양토 3" />
+        </div>
+        <div class="form-group">
+          <label>⚠️ 주의할 점 / 메모</label>
+          <textarea id="fCaution" rows="2" placeholder="예: 과습 주의, 여름 장마철 단수"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-full btn-cancel" id="cancelAddBtn">취소</button>
+          <button type="submit" class="btn-full btn-save">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Embedded fallback DB (identical to plants.json so it works offline & via file://)
+    const DEFAULT_PLANTS = [{"id": "geranium", "name": "제라늄", "english": "Pelargonium (Geranium)", "aliases": ["페라고늄", "젤라늄", "천축규"], "category": "허브·꽃", "family": "쥐손이풀과", "difficulty": "입문", "badgeColor": "#E57373", "summary": "사계절 내내 화사한 꽃을 피우며 특유의 허브 향을 가진 대표 베란다 식물이에요.", "sunlight": "풍부한 햇빛 (하루 4~6시간 이상 직광 권장, 한여름 직광만 살짝 차광)", "watering": "겉흙이 2~3cm 이상 바짝 말랐을 때 흠뻑 관수 (과습에 매우 약함)", "tempAir": "15~25℃ · 통풍 최우선 (여름 고온다습 시 무름병 주의)", "soil": "배양토 6 : 펄라이트·마사토 4 (배수성 좋은 가벼운 흙)", "features": "줄기가 목질화되며 튼튼하게 자라고, 꽃이 진 꽃대를 빨리 잘라주면 새 꽃대가 계속 올라와요. 잎을 만지면 특유의 향이 납니다.", "seasonal": {"springFall": "가장 왕성하게 성장하고 꽃이 잘 피는 시기예요. 알비료나 액비를 소량 주면 개화가 풍성해져요.", "summer": "한국 여름의 고온다습에 약해 '여름 나기'가 핵심이에요. 반그늘·강한 통풍을 유지하고 물은 시원한 저녁에 소량만 주세요.", "winter": "영상 5~10℃ 이상의 밝은 실내 창가에서 월동시키세요. 겨울에는 흙이 완전히 마른 뒤 낮 시간에 소량 관수합니다."}, "caution": "물 부족보다 과습으로 줄기가 검게 무르는 경우가 훨씬 많아요. 여름철엔 잎에 물이 닿지 않게 흙 위로만 관수하세요."}, {"id": "obtusa", "name": "옵투샤", "english": "Haworthia cooperi var. truncata", "aliases": ["하월시아 옵투샤", "보석다육", "물방울다육"], "category": "하월시아", "family": "아스파라거스과 하월시아속", "difficulty": "입문", "badgeColor": "#66BB6A", "summary": "잎 끝이 맑은 유리창처럼 투명해서 빛에 비추면 보석처럼 빛나는 실내 최강 다육이에요.", "sunlight": "밝은 반양지 (직사광선은 잎이 갈변하거나 마를 수 있어 커튼 뒤 창가 추천)", "watering": "속흙까지 마르고 잎이 살짝 말랑·쭈글해질 때 흠뻑 관수 (저면관수도 잘 맞음)", "tempAir": "15~25℃ · 실내 창가 적응력 우수 (겨울 5℃ 이상 유지)", "soil": "마사토·적옥토 6 : 배양토 4 (통기성 좋은 다육 전용토)", "features": "강한 햇빛이 부족한 아파트 실내에서도 웃자람이 적어 초보자가 키우기 좋아요. 빛을 투과하는 '창'이 맑을수록 건강한 상태입니다.", "seasonal": {"springFall": "성장기라 물 반응이 좋고 자구(새끼)도 잘 달아요. 2~3주 간격으로 잎 상태를 보며 관수하세요.", "summer": "고온기 반휴면 상태가 되므로 시원한 그늘에 두고 물 주는 간격을 크게 늘려주세요.", "winter": "실내에서 5℃ 이상 유지하면 무난하게 납니다. 흙이 바짝 마른 따뜻한 낮에 소량만 주세요."}, "caution": "한낮 강한 직광에 오래 두면 투명한 잎이 붉거나 갈색으로 탁해져요. 반대로 너무 어두우면 잎이 길게 벌어집니다."}, {"id": "crassula-ovata", "name": "염좌", "english": "Crassula ovata", "aliases": ["돈나무", "화월", "황금화월", "우주목 사촌"], "category": "국민다육", "family": "돌나물과 크라슐라속", "difficulty": "입문", "badgeColor": "#4CAF50", "summary": "동전처럼 동글동글하고 통통한 잎이 매력적이며, 재물을 부른다는 의미로 사랑받는 '돈나무'예요.", "sunlight": "충분한 햇빛 (빛이 좋을수록 잎 가장자리가 예쁘게 붉은빛으로 물듦)", "watering": "흙이 완전히 마르고 아래쪽 잎에 살짝 주름이 잡힐 때 듬뿍 관수", "tempAir": "15~26℃ · 통풍 양호 (겨울철 최저 5℃ 이상)", "soil": "마사토 5 : 배양토 5 (배수 좋은 다육용 흙)", "features": "생명력이 강해 잎꽂이나 줄기 삽목으로 번식이 매우 쉬워요. 오래 키우면 줄기가 굵어져 멋진 분재처럼 자랍니다.", "seasonal": {"springFall": "폭풍 성장하는 시기예요. 햇빛을 충분히 보여주면 잎이 탄탄해지고 테두리가 붉게 물들어요.", "summer": "장마철 고습도만 피해주면 튼튼하게 잘 버텨요. 물은 서늘한 저녁에 소량만 주세요.", "winter": "냉해에 약해 영하로 떨어지면 잎이 투명하게 얼어버려요. 반드시 실내로 들여 관리하세요."}, "caution": "물을 너무 자주 주면 잎이 뚝뚝 떨어지거나 줄기가 물러요. 잎을 살짝 만져보고 단단하면 물을 주지 마세요."}, {"id": "bear-paw", "name": "웅동자", "english": "Cotyledon tomentosa", "aliases": ["곰발바닥", "곰손", "웅동자금"], "category": "국민다육", "family": "돌나물과 코틸레돈속", "difficulty": "보통", "badgeColor": "#8D6E63", "summary": "보송보송한 솜털과 잎 끝의 붉은 톱니가 영락없는 아기 곰발바닥을 닮은 인기 다육이에요.", "sunlight": "밝은 햇빛 필수 (햇빛을 잘 받아야 잎 끝 발톱 부분이 붉게 물듦)", "watering": "잎이 통통할 땐 단수, 아래 잎이 말랑하고 살짝 얇아질 때 저면관수 또는 흙 위로 관수", "tempAir": "10~25℃ · 서늘하고 통풍 좋은 곳 선호 (여름 고온 취약)", "soil": "마사토·펄라이트 7 : 배양토 3 (배수력 높게)", "features": "동형(겨울 성장형) 성향이 있어 봄·가을~초겨울에 컨디션이 좋고, 한여름에는 성장을 멈추고 쉽니다.", "seasonal": {"springFall": "가장 예쁘게 붉은 발톱이 올라오는 시기예요. 일교차가 크고 햇빛 좋은 창가가 베스트!", "summer": "고온다습하면 잎을 우수수 떨어뜨릴 수 있어요. 통풍 잘되는 반그늘에서 물을 최대한 아끼세요.", "winter": "영상 5℃ 이상의 밝은 베란다나 창가에서 비교적 잘 견뎌요. 맑은 날 낮에 가볍게 관수하세요."}, "caution": "잎에 솜털이 있어 위에서 물을 뿌리면 얼룩이 남거나 무를 수 있어요. 잎을 자주 만지면 잎이 잘 떨어지니 눈으로만 예뻐해 주세요."}, {"id": "pretty", "name": "프리티", "english": "Graptoveria 'Pretty'", "aliases": ["국민다육 프리티", "그랍토베리아 프리티"], "category": "국민다육", "family": "돌나물과 그랍토베리아속", "difficulty": "입문", "badgeColor": "#F06292", "summary": "장미꽃처럼 단정한 로제트 형태에 핑크·살구빛으로 곱게 물드는 대표 국민다육이에요.", "sunlight": "강한 햇빛과 일교차 (빛이 부족하면 줄기가 금방 웃자람)", "watering": "흙이 바짝 마르고 아랫잎이 살짝 쭈글해질 때 흠뻑 관수", "tempAir": "10~25℃ · 통풍 필수 (겨울 영상 3~5℃ 이상)", "soil": "마사토 7 : 배양토 3 (배수 위주)", "features": "잎꽂이 성공률이 거의 100%에 가까울 정도로 번식력이 좋고, 키우다 보면 풍성한 군생으로 자라 보는 맛이 있어요.", "seasonal": {"springFall": "햇빛과 바람을 듬뿍 쐬어주면 얼굴이 다져지고 사랑스러운 핑크빛이 올라와요.", "summer": "장마철에는 단수하거나 소량만 주고 선풍기·서큘레이터로 바람을 통하게 해주세요.", "winter": "실내 밝은 곳에서 물 횟수를 월 1회 이하로 줄여 다져 키우면 웃자람을 막을 수 있어요."}, "caution": "생장점(가운데 잎 사이)에 물이 고이면 햇빛에 타거나 무를 수 있으니 물 준 뒤 꼭 불어서 털어주세요."}, {"id": "raul", "name": "라울", "english": "Sedum clavatum", "aliases": ["클라바텀", "로라울", "세덤 라울"], "category": "국민다육", "family": "돌나물과 세덤속", "difficulty": "입문", "badgeColor": "#AED581", "summary": "통통한 잎이 목대 끝에 동그랗게 모여 자라며, 가을에 노랑·살구빛으로 물들고 달콤한 향도 나는 다육이에요.", "sunlight": "강한 햇빛 (노숙·베란다 난간 환경에서 가장 예쁘게 다져짐)", "watering": "아랫잎이 말랑해지고 살짝 주름이 보일 때 충분히 관수", "tempAir": "10~25℃ · 통풍 매우 중요 (겨울 5℃ 이상)", "soil": "마사토 7 : 배양토 3", "features": "시간이 지날수록 굵은 목대가 생기고 자구가 바글바글 올라와 풍성한 수형을 만들어 줍니다. 물들면 은은한 과일향이 나요.", "seasonal": {"springFall": "최고의 전성기! 햇빛을 충분히 받으면 잎 끝이 붉고 전체가 투명한 노란빛을 띠어요.", "summer": "여름 장마철 무름병이 올 수 있으므로 과습을 피하고 통풍을 최대로 유지하세요.", "winter": "차가운 실내 창가에서 물을 거의 끊다시피 관리하면 예쁜 색감을 오래 유지할 수 있어요."}, "caution": "물을 자주 주면 잎 사이 간격이 벌어지며 길쭉하게 웃자라요. 약간 건조하게 키우는 게 예쁜 라울의 비결입니다."}, {"id": "orbiculata", "name": "방울복랑", "english": "Cotyledon orbiculata var. oophylla", "aliases": ["복랑", "방울복랑금"], "category": "국민다육", "family": "돌나물과 코틸레돈속", "difficulty": "보통", "badgeColor": "#CE93D8", "summary": "하얀 분(백분)을 뽀얗게 뒤집어쓴 방울 모양 잎과 붉은 립스틱 라인이 매력적인 다육이에요.", "sunlight": "풍부한 햇빛 (백분이 짙어지고 잎 테두리가 선명하게 물듦)", "watering": "잎이 쭈글쭈글 말랑해졌을 때 흙 위로 흠뻑 관수 (저면관수 추천)", "tempAir": "10~25℃ · 서늘하고 바람 잘 통하는 환경", "soil": "마사토·난석 7 : 배양토 3", "features": "잎 표면의 하얀 분은 다육이를 자외선과 수분 손실로부터 지키는 보호막이에요. 목대가 자라며 분재처럼 멋스러워집니다.", "seasonal": {"springFall": "가을~봄까지 예쁜 붉은 테두리와 통통한 방울 잎을 유지하며 활발하게 자라요.", "summer": "여름 고온기에는 성장이 둔해지니 반그늘에서 통풍을 유지하고 물을 아주 아껴주세요.", "winter": "영상 5℃ 이상 실내 창가에서 월동합니다. 추위에 비교적 잘 버티는 편이지만 서리는 금지예요."}, "caution": "잎의 하얀 분(백분)은 손으로 만지거나 물이 닿으면 지워지고 다시 잘 생기지 않아요. 만지지 말고 저면관수해 주세요."}, {"id": "loew", "name": "러우", "english": "Echeveria 'Laui' hybrid / Echeveria 'Loew'", "aliases": ["다육 러우", "핑크러우"], "category": "국민다육", "family": "돌나물과 에케베리아속", "difficulty": "입문", "badgeColor": "#F48FB1", "summary": "뽀얀 분에 은은한 오렌지·핑크빛으로 물들며 풍성한 군생을 잘 이루는 순둥이 국민다육이에요.", "sunlight": "강한 햇빛 (햇빛을 좋아하고 일교차에 색이 확 살아남)", "watering": "흙이 완전히 마르고 겉잎이 말랑할 때 흠뻑 관수", "tempAir": "10~26℃ · 통풍 양호", "soil": "마사토 7 : 배양토 3", "features": "생명력이 강하고 자구가 잘 나와 초보자도 금방 대품 군생으로 키울 수 있어요.", "seasonal": {"springFall": "물듦과 성장이 동시에 일어나는 시기예요. 햇빛 좋은 자리에 두고 2~3주마다 상태를 보고 물을 주세요.", "summer": "고온다습 시 통풍에 신경 쓰고, 장마철엔 물 주는 횟수를 확 줄여주세요.", "winter": "영상 5℃ 이상 실내 창가에서 단수 위주로 관리하면 핑크빛이 오래갑니다."}, "caution": "백분이 있는 품종이라 잎 위로 물을 뿌리지 않는 것이 좋아요."}, {"id": "baby-finger", "name": "베이비핑거", "english": "Pachyphytum machucae", "aliases": ["마추카에", "아기손가락"], "category": "국민다육", "family": "돌나물과 파키피텀속", "difficulty": "입문", "badgeColor": "#FFAB91", "summary": "아기 손가락처럼 짧고 오동통한 잎이 살구·핑크빛으로 물드는 귀여운 다육이에요.", "sunlight": "충분한 햇빛 (햇빛이 부족하면 잎이 길고 초록색으로 풀림)", "watering": "통통한 잎에 수분이 많아 잎이 살짝 주름질 때까지 꾹 참았다가 관수", "tempAir": "10~25℃ · 통풍 양호", "soil": "마사토 7 : 배양토 3", "features": "잎이 두꺼워 건조에 매우 강하고, 떨어진 잎을 흙 위에 올려두기만 해도 잎꽂이가 잘 됩니다.", "seasonal": {"springFall": "햇빛을 듬뿍 받으면 뽀얀 살구·분홍빛으로 사랑스럽게 물들어요.", "summer": "수분을 많이 머금은 품종이라 여름 과습에 주의하세요. 장마철 단수 권장.", "winter": "5℃ 이상 밝은 창가에서 월동하며, 겨울엔 물 주기를 최소화하세요."}, "caution": "물을 자주 주면 금방 통통함이 풀리고 길쭉하게 웃자라요. 잎 주름을 확인한 뒤 관수하세요."}, {"id": "aeonium-zwartkop", "name": "흑법사", "english": "Aeonium arboreum 'Zwartkop'", "aliases": ["블랙로즈", "에오니움 흑법사"], "category": "국민다육", "family": "돌나물과 에오니움속", "difficulty": "보통", "badgeColor": "#5C4B51", "summary": "검붉은 흑장미처럼 강렬한 잎을 가진 동형(겨울 성장형) 다육이에요.", "sunlight": "충분한 햇빛 (빛을 받아야 잎이 진한 흑자색으로 물들고, 부족하면 초록색이 됨)", "watering": "가을~봄 성장기엔 겉흙이 마르면 넉넉히 관수 / 한여름 휴면기엔 단수 또는 소량", "tempAir": "10~23℃ · 서늘한 날씨 선호 (겨울 5℃ 이상)", "soil": "마사토 5 : 배양토 5 (일반 다육보다 물 빠짐과 보습의 균형 유지)", "features": "다른 다육이들이 쉬는 가을~초봄에 폭풍 성장하고, 여름에는 잎을 동그랗게 오므리고 휴면에 들어가요.", "seasonal": {"springFall": "활발하게 잎을 펼치고 자라는 시기예요. 흙이 마르면 시원하게 물을 주세요.", "summer": "완전 휴면기! 아랫잎이 마르고 가운데가 오므라드는 건 정상이에요. 서늘한 그늘에서 물을 끊다시피 하세요.", "winter": "영상 5~15℃의 밝은 실내에서 잘 자라요. 햇빛이 잘 드는 낮에 2주에 한 번 정도 관수하세요."}, "caution": "한여름에 잎이 오므라든다고 물을 많이 주면 뿌리가 바로 썩어요. 여름엔 시원한 그늘과 단수가 살길입니다."}, {"id": "lithops", "name": "리톱스", "english": "Lithops", "aliases": ["살아있는 보석", "돌다육", "축전 사촌"], "category": "아프리카·구근", "family": "석류풀과 리톱스속", "difficulty": "주의", "badgeColor": "#90A4AE", "summary": "마치 예쁜 조약돌처럼 생겼고, 1년에 한 번 껍질을 찢고 탈피하며 자라는 신기한 아프리카 다육이에요.", "sunlight": "밝은 햇빛 (단, 한여름 뜨거운 직광은 화상 주의)", "watering": "평소에도 매우 건조하게 관리, 옆면이 쭈글해질 때 소량 관수 (탈피 중 완전 단수!)", "tempAir": "10~25℃ · 강력한 통풍 필수", "soil": "마사토·적옥토·산야초 8~9 : 배양토 1~2 (극강 배수)", "features": "가을에 틈 사이로 데이지 같은 예쁜 꽃이 피고, 겨울~봄에 구엽(헌 잎)의 수분을 빨아들이며 신엽(새 잎)이 나오는 '탈피'를 해요.", "seasonal": {"springFall": "가을은 성장과 개화의 시기! 봄에는 탈피가 완전히 끝난 뒤부터 조금씩 물을 시작하세요.", "summer": "휴면기라 고온다습에 매우 약해요. 통풍 좋은 반그늘에서 거의 단수 수준으로 관리하세요.", "winter": "탈피가 시작되는 시기예요. 영상 5℃ 이상 밝은 창가에서 구엽이 종이처럼 바짝 마를 때까지 물을 주지 마세요."}, "caution": "탈피하는 동안 물을 주면 이중 탈피가 일어나거나 과습으로 녹아버려요. 헌 잎이 완전히 마를 때까지 기다려 주세요!"}, {"id": "conophytum", "name": "코노피튬", "english": "Conophytum", "aliases": ["코노", "하트다육", "축전", "마우가니"], "category": "아프리카·구근", "family": "석류풀과 코노피튬속", "difficulty": "주의", "badgeColor": "#81C784", "summary": "앙증맞은 하트·토끼귀 모양에 알록달록한 꽃을 피우는 겨울 성장형 아프리카 다육이에요.", "sunlight": "부드러운 햇빛 (가을~봄엔 밝게, 여름엔 꼭 차광)", "watering": "가을~봄 성장기엔 쭈글할 때 적당히 관수 / 여름 휴면(탈피)기엔 단수", "tempAir": "8~22℃ · 서늘한 환경 선호", "soil": "마사토·적옥토·펄라이트 8 : 배양토 2", "features": "리톱스와 반대로 여름에 하얀 껍질(구엽)을 뒤집어쓰고 잠을 자다가, 선선한 가을이 되면 껍질을 깨고 새 얼굴이 나와요.", "seasonal": {"springFall": "가을에 물을 주면 잠에서 깨어나 탈피하고 예쁜 꽃을 피워요. 봄이 끝나갈 때쯤 물을 서서히 줄이세요.", "summer": "하얗게 마른 껍질은 햇빛을 막아주는 옷이에요. 억지로 벗기지 말고 시원한 그늘에서 단수하세요.", "winter": "실내 창가(5~15℃)에서 가장 예쁘게 자라는 시기예요. 맑은 날 낮에 상태를 보며 소량 관수하세요."}, "caution": "여름철 껍질을 손으로 억지로 벗기면 안쪽의 여린 새 잎이 화상을 입거나 말라 죽어요."}, {"id": "sedum-pachyphyllum", "name": "을녀심", "english": "Sedum pachyphyllum", "aliases": ["소녀의 마음", "세덤 을녀심"], "category": "국민다육", "family": "돌나물과 세덤속", "difficulty": "입문", "badgeColor": "#FF8A65", "summary": "초록색 통통한 잎 끝이 수줍은 볼터치처럼 빨갛게 물드는 사랑스러운 다육이에요.", "sunlight": "강한 햇빛 (빛을 많이 받을수록 잎 끝 붉은 포인트가 진해짐)", "watering": "흙이 완전히 마르고 아래쪽 잎이 약간 쭈글할 때 흠뻑 관수", "tempAir": "10~26℃ · 통풍 양호", "soil": "마사토 7 : 배양토 3", "features": "이름처럼 '소녀의 마음' 같은 발그레한 잎 끝이 특징이에요. 묵을수록 줄기가 목질화되며 튼튼한 수형을 이룹니다.", "seasonal": {"springFall": "가장 색이 예쁘고 잘 자라는 시기예요. 햇빛과 바람을 충분히 쐬어주세요.", "summer": "장마철 과습만 피하면 무난하게 여름을 넘겨요.", "winter": "영상 5℃ 이상 창가에서 물 횟수를 줄여 관리하세요."}, "caution": "빛이 부족한 실내 깊숙한 곳에 두면 잎 끝 붉은색이 빠지고 줄기가 힘없이 길어집니다."}, {"id": "sedum-rubrotinctum", "name": "홍옥", "english": "Sedum rubrotinctum", "aliases": ["젤리빈", "오로라 사촌", "붉은 구슬"], "category": "국민다육", "family": "돌나물과 세덤속", "difficulty": "입문", "badgeColor": "#E53935", "summary": "가을·겨울이 되면 젤리빈처럼 반짝이고 탱글탱글한 새빨간색으로 물드는 다육이에요.", "sunlight": "강한 햇빛 필수 (일교차가 클수록 진한 루비색으로 변신)", "watering": "잎이 살짝 쪼글거릴 때 흠뻑 관수", "tempAir": "5~26℃ · 추위에도 비교적 강한 편 (영하권만 피하기)", "soil": "마사토 7 : 배양토 3", "features": "잎이 살짝만 건드려도 잘 떨어지지만, 떨어진 잎을 흙에 올려두면 새싹이 정말 잘 나오는 번식왕이에요.", "seasonal": {"springFall": "폭풍 성장과 새빨간 물듦을 동시에 즐길 수 있는 계절이에요.", "summer": "여름엔 초록빛으로 돌아가며 잠시 쉬어요. 통풍을 유지하고 물을 아껴주세요.", "winter": "서늘한 창가에서 단수 위주로 키우면 보석처럼 진한 빨간색을 유지합니다."}, "caution": "분갈이나 이동 시 잎이 톡톡 잘 떨어지니 조심스럽게 다루세요. 떨어진 잎은 버리지 말고 잎꽂이하세요!"}, {"id": "crassula-gollum", "name": "우주목", "english": "Crassula ovata 'Gollum'", "aliases": ["골룸", "슈렉귀", "호빗 사촌"], "category": "국민다육", "family": "돌나물과 크라슐라속", "difficulty": "입문", "badgeColor": "#66BB6A", "summary": "슈렉의 귀처럼 끝이 둥글게 오목 들어간 독특한 잎 모양을 가진 튼튼한 다육이에요.", "sunlight": "풍부한 햇빛 (햇빛을 잘 받으면 잎 끝 오목한 부분이 붉게 물듦)", "watering": "흙이 바짝 마르고 잎이 살짝 말랑해질 때 충분히 관수", "tempAir": "12~26℃ · 통풍 양호 (겨울 5℃ 이상)", "soil": "마사토 6 : 배양토 4", "features": "염좌의 변이종으로 생명력이 매우 강하고, 목대가 굵게 자라 작은 나무처럼 키우는 재미가 쏠쏠해요.", "seasonal": {"springFall": "새 잎이 쑥쑥 나오고 잎 끝이 붉게 물드는 성장기예요.", "summer": "고온다습한 장마철에만 물을 줄이고 통풍을 챙겨주면 문제없이 잘 버텨요.", "winter": "추위에 약하니 영하로 내려가기 전에 꼭 따뜻한 실내 창가로 옮겨주세요."}, "caution": "과습하면 잎이 노랗게 변하며 툭 떨어집니다. 흙이 완전히 마른 걸 확인하고 물을 주세요."}, {"id": "haworthia-fasciata", "name": "십이지권", "english": "Haworthiopsis attenuata", "aliases": ["제브라 다육", "얼룩말 다육", "하월시아 십이지권"], "category": "하월시아", "family": "아스파라거스과 하월시옵시스속", "difficulty": "입문", "badgeColor": "#43A047", "summary": "진녹색 뾰족한 잎에 하얀 얼룩말 무늬가 새겨져 있고, 어두운 실내에서도 정말 잘 버티는 강인한 다육이에요.", "sunlight": "반양지~반음지 (강한 직광은 잎 끝이 탈 수 있어 실내 책상·창가 추천)", "watering": "흙이 완전히 마른 뒤 흠뻑 관수 (보통 2~3주에 1회, 겨울엔 월 1회)", "tempAir": "12~26℃ · 실내 적응력 최상", "soil": "마사토 6 : 배양토 4", "features": "빛이 적은 방이나 사무실에서도 모양이 잘 망가지지 않아 '죽이기 힘든 다육이' 1순위로 꼽혀요.", "seasonal": {"springFall": "자구가 옆에서 계속 올라오며 풍성해지는 시기예요.", "summer": "직광만 피하고 통풍 좋은 실내에 두면 아주 무난하게 여름을 납니다.", "winter": "실내에서 5℃ 이상 유지하고 물을 아주 가끔만 주세요."}, "caution": "한낮 직사광선에 오래 노출되면 잎 끝이 갈색으로 바짝 마를 수 있어요."}, {"id": "white-peony", "name": "백모단", "english": "Graptoveria 'Titubans'", "aliases": ["티투반스", "하얀 모란"], "category": "국민다육", "family": "돌나물과 그랍토베리아속", "difficulty": "입문", "badgeColor": "#B2DFDB", "summary": "은은한 은빛·민트빛 잎이 모란꽃처럼 단정하게 모여 자라는 클래식 국민다육이에요.", "sunlight": "충분한 햇빛 (빛을 많이 받으면 잎 끝이 은은한 핑크빛으로 물듦)", "watering": "겉흙과 속흙이 모두 마르고 아랫잎이 얇아질 때 관수", "tempAir": "10~26℃ · 통풍 양호", "soil": "마사토 7 : 배양토 3", "features": "잎꽂이가 엄청 잘 되고 가격도 착해 다육 입문자들이 가장 많이 키우는 품종 중 하나예요.", "seasonal": {"springFall": "얼굴이 단단하게 다져지며 잎 끝이 예쁘게 물들어요.", "summer": "장마철 과습으로 잎이 후두둑 떨어질 수 있으니 바람이 잘 통하게 해주세요.", "winter": "영상 5℃ 이상 창가에서 물 주기를 줄이면 웃자람 없이 겨울을 납니다."}, "caution": "과습 상태에서 높은 온도를 만나면 하루아침에 잎이 우수수 떨어질 수 있으니 여름철엔 건조하게 관리하세요."}, {"id": "echeveria-maria", "name": "마리아", "english": "Echeveria agavoides 'Maria'", "aliases": ["에보니 마리아", "창다육 마리아"], "category": "국민다육", "family": "돌나물과 에케베리아속", "difficulty": "보통", "badgeColor": "#C62828", "summary": "날카로운 손톱 끝이 검붉게 물드는 카리스마 넘치는 대표 창다육이에요.", "sunlight": "강한 햇빛 필수 (햇빛이 충분해야 잎이 짧고 단단하며 손톱 색이 진해짐)", "watering": "속흙이 완전히 마르고 겉잎이 살짝 말랑할 때 흠뻑 관수", "tempAir": "10~25℃ · 통풍 매우 중요", "soil": "마사토·적옥토 7 : 배양토 3", "features": "에케베리아 아가보이데스 계열 특유의 탄탄한 잎과 붉은 피멍·손톱이 멋스러워 수집가들에게 인기가 높아요.", "seasonal": {"springFall": "일교차가 클 때 잎 가장자리와 손톱이 강렬한 붉은색으로 물들어요.", "summer": "창다육은 여름철 무름병(물러짐)에 취약해요. 햇빛 차광 + 서큘레이터 통풍 + 물 아끼기가 핵심!", "winter": "영상 5℃ 이상 밝은 창가에서 건조하게 키우면 붉은 색감이 절정에 달해요."}, "caution": "가운데 생장점에 물이 고이지 않도록 꼭 화분 가장자리로만 물을 주세요."}, {"id": "echeveria-laui", "name": "라우이", "english": "Echeveria laui", "aliases": ["백분 여왕", "에케베리아 라우이"], "category": "국민다육", "family": "돌나물과 에케베리아속", "difficulty": "주의", "badgeColor": "#90CAF9", "summary": "마치 눈을 덮은 듯 두껍고 새하얀 분(백분)과 동글동글한 잎이 우아한 '백분의 여왕'이에요.", "sunlight": "충분한 햇빛 (빛이 좋아야 백분이 두껍고 파스텔톤 핑크빛이 감돎)", "watering": "속흙이 완전히 바짝 마른 뒤, 백분이 지워지지 않게 무조건 저면관수 추천", "tempAir": "10~24℃ · 건조하고 통풍 좋은 환경 필수", "soil": "마사토·산야초 8 : 배양토 2 (배수 최우선)", "features": "에케베리아 중에서도 백분이 가장 두꺼워 고급스러운 분위기를 풍기며, 성장이 느린 편이에요.", "seasonal": {"springFall": "서늘하고 건조한 봄·가을에 가장 건강하게 자랍니다.", "summer": "고온다습에 약해 무르기 쉬우므로 장마철엔 완전 단수와 강한 통풍이 필요해요.", "winter": "5℃ 이상 밝은 창가에서 월 1회 이하로 아주 가볍게만 관리하세요."}, "caution": "잎 표면에 손이나 물방울이 닿으면 하얀 분이 영구적으로 벗겨져 얼룩이 남아요. 절대 만지지 말고 저면관수하세요."}, {"id": "chihuahuaensis", "name": "치와와엔시스", "english": "Echeveria chihuahuaensis", "aliases": ["치와와", "치와와린제"], "category": "국민다육", "family": "돌나물과 에케베리아속", "difficulty": "보통", "badgeColor": "#EC407A", "summary": "청록빛 잎 끝에 톡 찍은 듯한 새빨간 손톱이 포인트인 단정한 에케베리아예요.", "sunlight": "강한 햇빛과 통풍 (빛이 부족하면 잎이 벌어지고 손톱 색이 옅어짐)", "watering": "흙이 바짝 마르고 아랫잎이 약간 부드러워질 때 관수", "tempAir": "10~25℃ · 통풍 양호", "soil": "마사토 7 : 배양토 3", "features": "성장 속도가 비교적 느린 대신 로제트 모양이 흐트러지지 않고 동그랗게 다져져 오래 볼수록 예뻐요.", "seasonal": {"springFall": "맑은 청록색 잎과 선명한 빨간 손톱의 대비가 가장 아름다운 시기예요.", "summer": "고온다습한 날에는 물을 끊고 그늘진 통풍 자리에 두세요.", "winter": "5℃ 이상 실내 창가에서 단수 위주로 관리하면 탄탄하게 겨울을 납니다."}, "caution": "과습에 민감하므로 화분은 약간 작고 배수구가 큰 토분을 쓰면 훨씬 잘 자라요."}, {"id": "pachyphytum-oviferum", "name": "성미인", "english": "Pachyphytum oviferum", "aliases": ["문스톤", "달돌다육", "미인 계열"], "category": "국민다육", "family": "돌나물과 파키피텀속", "difficulty": "입문", "badgeColor": "#CE93D8", "summary": "동글동글 통통한 조약돌 같은 잎에 뽀얀 라벤더·핑크빛 분이 올라오는 '문스톤' 다육이에요.", "sunlight": "충분한 햇빛 (빛을 많이 받으면 파스텔 보라·분홍빛으로 물듦)", "watering": "잎이 워낙 두꺼워 잎이 살짝 말랑·쭈글해질 때까지 기다렸다가 흠뻑 관수", "tempAir": "10~26℃ · 통풍 양호", "soil": "마사토 7~8 : 배양토 2~3", "features": "수분 저장 능력이 뛰어나 물 주기를 깜빡해도 끄떡없고, 미인 계열 특유의 동글동글한 매력이 넘쳐요.", "seasonal": {"springFall": "햇빛 좋은 곳에서 천천히 다지면 보석 같은 라벤더빛이 감돌아요.", "summer": "습기에 약하니 장마철엔 단수하고 통풍을 챙겨주세요.", "winter": "실내 5℃ 이상에서 거의 물을 주지 않고 보내도 건강하게 버팁니다."}, "caution": "백분이 쉽게 지워지니 잎을 만지지 마시고, 물을 너무 자주 주면 잎이 터지거나 무를 수 있어요."}, {"id": "minibelle", "name": "미니벨", "english": "Echeveria 'Minibelle'", "aliases": ["미니벨금", "에케베리아 미니벨"], "category": "국민다육", "family": "돌나물과 에케베리아속", "difficulty": "입문", "badgeColor": "#FFA726", "summary": "작은 장미 송이들이 옹기종기 모여 주황·빨강으로 물드는 아기자기한 군생 다육이에요.", "sunlight": "풍부한 햇빛 (햇빛을 좋아하며 금방 풍성하게 불어남)", "watering": "흙이 마르고 아랫잎이 살짝 쭈글해질 때 충분히 관수", "tempAir": "10~26℃ · 통풍 양호", "soil": "마사토 6 : 배양토 4", "features": "자구가 엄청 잘 달려서 작은 포트 하나로 시작해도 금방 화분을 가득 채우는 재미가 있어요.", "seasonal": {"springFall": "성장 속도가 빠르고 가을엔 잎 가장자리가 따뜻한 오렌지·레드톤으로 물들어요.", "summer": "통풍이 막히면 가운데부터 무를 수 있으니 바람이 잘 통하게 해주세요.", "winter": "5℃ 이상 실내 창가에서 물을 줄여 관리합니다."}, "caution": "군생이 빽빽해지면 아래쪽 마른 잎(하엽)이 쌓이기 쉬워요. 핀셋으로 가끔 떼어주면 통풍과 병해충 예방에 좋아요."}, {"id": "pendens", "name": "펜덴스", "english": "Cotyledon pendens", "aliases": ["늘어지는 다육", "행잉 다육", "코틸레돈 펜덴스"], "category": "국민다육", "family": "돌나물과 코틸레돈속", "difficulty": "입문", "badgeColor": "#80CBC4", "summary": "통통한 잎이 폭포처럼 길게 늘어지며 자라고, 여름에 주황색 종 모양 꽃을 피우는 행잉 다육이에요.", "sunlight": "충분한 햇빛 (햇빛을 잘 받아야 마디가 촘촘하고 잎 끝이 붉게 물듦)", "watering": "잎이 살짝 얇아지고 말랑해질 때 듬뿍 관수 (다른 다육보다 물을 조금 더 좋아하는 편)", "tempAir": "10~26℃ · 통풍 양호", "soil": "마사토 6 : 배양토 4", "features": "높은 화분이나 행잉 바구니에 심으면 줄기가 아래로 길게 늘어져 인테리어 효과가 아주 뛰어나요.", "seasonal": {"springFall": "줄기가 쑥쑥 길어지고 잎이 통통하게 차오르는 시기예요.", "summer": "초여름에 귀여운 주황빛 종꽃을 피워요. 한여름 폭염엔 반그늘에서 통풍을 챙겨주세요.", "winter": "영상 5℃ 이상 밝은 실내에서 관리하세요."}, "caution": "빛이 부족하면 잎 사이 간격이 듬성듬성 벌어져요. 길게 자란 줄기를 잘라 삽목하면 더 풍성해집니다."}, {"id": "ruby-necklace", "name": "루비네크리스", "english": "Othonna capensis", "aliases": ["루비앤네크리스", "자주목걸이"], "category": "국민다육", "family": "국화과 오토나속", "difficulty": "입문", "badgeColor": "#AB47BC", "summary": "보랏빛 줄기에 루비처럼 붉게 물드는 잎이 주렁주렁 달리고 노란 꽃도 피우는 늘어지는 다육이에요.", "sunlight": "강한 햇빛 (햇빛을 많이 받을수록 잎이 진한 보라·루비색으로 변함)", "watering": "잎에 세로 주름이 보이기 시작할 때 흠뻑 관수 (성장기 물 반응이 아주 빠름)", "tempAir": "10~28℃ · 생명력이 강하고 적응력 우수", "soil": "마사토 5 : 배양토 5", "features": "성장 속도가 매우 빨라 금방 풍성한 커튼처럼 늘어지고, 해가 나면 작은 민들레 같은 노란 꽃이 수시로 피어요.", "seasonal": {"springFall": "보랏빛 색감이 가장 진해지고 줄기가 폭풍 성장하는 계절이에요.", "summer": "더위에도 비교적 강한 편이지만 장마철 과습만 주의해 주세요.", "winter": "5℃ 이상 실내 창가에서 잘 버티며, 햇빛이 적으면 초록빛으로 살짝 돌아갔다가 봄에 다시 물들어요."}, "caution": "줄기가 너무 길어지면 위쪽이 휑해질 수 있어요. 가끔 끝을 잘라 화분 위쪽에 꽂아두면 뿌리를 내리며 풍성해집니다."}, {"id": "string-of-pearls", "name": "그린네크리스", "english": "Curio rowleyanus", "aliases": ["녹영", "진주목걸이", "콩란"], "category": "국민다육", "family": "국화과 큐리오속", "difficulty": "보통", "badgeColor": "#66BB6A", "summary": "동글동글한 완두콩 같은 구슬 잎이 줄기에 꿰어져 내려오는 감성 인테리어 끝판왕 다육이에요.", "sunlight": "밝은 간접광~반양지 (한낮 뜨거운 직광은 구슬이 익을 수 있으니 주의)", "watering": "구슬 잎의 투명한 '창(줄무늬)'이 좁아지고 알갱이가 살짝 쪼글할 때 관수", "tempAir": "12~24℃ · 서늘하고 통풍 좋은 창가 선호", "soil": "마사토·펄라이트 6 : 배양토 4 (뿌리가 얕아 가볍고 배수 좋은 흙)", "features": "구슬마다 빛을 받아들이는 작은 투명창이 있어요. 화분 윗면에도 햇빛이 잘 닿아야 위쪽이 비지 않고 예쁘게 자랍니다.", "seasonal": {"springFall": "알갱이가 통통해지고 줄기가 길어지며, 가을·겨울엔 계피향 나는 하얀 꽃도 피워요.", "summer": "고온다습한 여름이 가장 큰 고비예요. 시원한 반그늘에서 통풍을 유지하고 물을 줄이세요.", "winter": "실내 7~10℃ 이상 밝은 창가에서 과습만 피하면 무난하게 납니다."}, "caution": "화분 윗부분에 빛이 안 들거나 흙이 오래 젖어 있으면 뿌리 쪽부터 녹아내려요. 얕은 화분에 심는 게 훨씬 안전해요."}, {"id": "euphorbia-bupleurifolia", "name": "괴마옥", "english": "Euphorbia × japonica", "aliases": ["파인애플 선인장", "아기 파인애플"], "category": "아프리카·구근", "family": "대극과 유포르비아속", "difficulty": "입문", "badgeColor": "#7CB342", "summary": "마치 미니 파인애플처럼 생긴 앙증맞은 몸통 위에 초록 잎이 돋아나는 인기 유포르비아예요.", "sunlight": "밝은 햇빛~반양지 (빛이 좋을수록 몸통이 튼튼하고 자구도 잘 달림)", "watering": "흙이 완전히 마른 뒤 듬뿍 관수 (봄~가을 1~2주 간격, 겨울엔 잎이 떨어지며 휴면하므로 월 1회 소량)", "tempAir": "15~28℃ · 추위에 약해 겨울엔 반드시 10℃ 이상 실내 관리", "soil": "마사토·펄라이트 7 : 배양토 3", "features": "가을·겨울이 되면 위쪽 초록 잎이 노랗게 변해 떨어지는데, 죽은 게 아니라 정상적인 겨울 휴면이에요. 봄에 다시 새 잎이 나옵니다.", "seasonal": {"springFall": "새 잎이 돋아나고 옆에서 아기 파인애플 같은 자구가 몽글몽글 올라오는 시기예요.", "summer": "더위에 비교적 강해 여름에도 잘 자라요. 장마철 과습만 피하세요.", "winter": "10℃ 이하로 내려가면 냉해를 입어요. 따뜻한 실내에 두고 잎이 떨어지면 물을 거의 끊다시피 관리하세요."}, "caution": "상처가 나면 하얀 유액이 나오는데 피부나 눈에 닿으면 따가울 수 있으니 만진 뒤 손을 꼭 씻으세요."}, {"id": "sansevieria-stuckyi", "name": "스투키", "english": "Dracaena angolensis (Sansevieria cylindrica)", "aliases": ["공기정화 다육", "산세베리아 스투키"], "category": "아프리카·구근", "family": "아스파라거스과 드라세나속", "difficulty": "입문", "badgeColor": "#2E7D32", "summary": "쭉 뻗은 짙은 초록 기둥 모양에 공기정화 능력까지 뛰어난 초보자 무적 실내 식물이에요.", "sunlight": "반양지~반음지 (실내 형광등 아래에서도 잘 버티지만 밝은 창가에서 더 건강함)", "watering": "속흙까지 완전히 바짝 마른 뒤 한 달에 1번 정도만 흠뻑 관수 (겨울엔 1.5~2개월에 1번)", "tempAir": "15~28℃ · 추위에 약함 (겨울 10℃ 이상 유지)", "soil": "마사토 5 : 배양토 5", "features": "물을 너무 안 줘서 죽는 경우보다 물을 너무 자주 줘서 무르는 경우가 99%예요. 바쁜 직장인·자취생에게 딱 맞아요.", "seasonal": {"springFall": "가장 컨디션이 좋고 땅속에서 새순이 뾰족하게 올라오기도 해요.", "summer": "통풍만 유지해 주면 더위를 아주 잘 견딥니다.", "winter": "추위에 취약해 베란다에 두면 얼어 물러요. 꼭 따뜻한 거실·방 안에서 단수 위주로 관리하세요."}, "caution": "잎 가운데가 쭈글쭈글해지면 물 부족 신호, 아래쪽이 노랗게 물렁해지면 과습·냉해 신호입니다."}, {"id": "sedum-burrito", "name": "청옥", "english": "Sedum morganianum 'Burrito'", "aliases": ["부리토", "당나귀꼬리", "신옥"], "category": "국민다육", "family": "돌나물과 세덤속", "difficulty": "입문", "badgeColor": "#4DB6AC", "summary": "청록색 포도알처럼 탱글탱글한 작은 잎이 줄기를 따라 빼곡하게 달려 늘어지는 다육이에요.", "sunlight": "밝은 햇빛~반양지 (한여름 직광은 잎이 탈 수 있어 살짝 차광)", "watering": "흙이 완전히 마르고 잎 알갱이가 살짝 쭈글해질 때 흠뻑 관수", "tempAir": "10~26℃ · 통풍 양호", "soil": "마사토 7 : 배양토 3", "features": "줄기가 길게 늘어져 행잉 화분에 심으면 정말 멋져요. 떨어진 잎은 흙 위에 뿌려두면 아기 청옥이 바글바글 자랍니다.", "seasonal": {"springFall": "새순이 통통하게 자라며 줄기가 길어지는 시기예요.", "summer": "통풍을 잘 시켜주고 장마철엔 물 간격을 넉넉히 늘려주세요.", "winter": "5℃ 이상 실내 밝은 창가에서 월동합니다."}, "caution": "잎이 아주 쉽게 톡톡 떨어지므로 자리를 자주 옮기지 말고 고정된 장소에서 키워주세요."}, {"id": "haworthia-truncata", "name": "옥선", "english": "Haworthia truncata", "aliases": ["만상 사촌", "하월시아 옥선"], "category": "하월시아", "family": "아스파라거스과 하월시아속", "difficulty": "보통", "badgeColor": "#558B2F", "summary": "칼로 반듯하게 자른 듯한 네모난 잎 단면에 투명한 창과 멋진 무늬가 새겨진 예술 같은 하월시아예요.", "sunlight": "밝은 반양지 (직광 피하고 은은한 빛이 드는 실내 창가 최적)", "watering": "흙이 바짝 마르고 잎이 살짝 꺼질 때 듬뿍 관수", "tempAir": "12~25℃ · 실내 재배에 매우 적합", "soil": "적옥토·경석·마사토 7 : 배양토 3 (뿌리가 굵고 길어 깊은 화분 추천)", "features": "마니아층이 두터운 고급 하월시아 품종으로, 잎이 부채처럼 일렬로 나란히 자라는 모습이 매력적이에요.", "seasonal": {"springFall": "굵은 뿌리가 활발히 움직이며 잎의 창이 탱탱하게 차오릅니다.", "summer": "고온기 반휴면하므로 시원한 그늘에서 물을 줄여주세요.", "winter": "영상 5℃ 이상 실내 창가에서 2~3주 간격으로 소량씩 관리하세요."}, "caution": "뿌리가 굵고 깊게 뻗기 때문에 얕은 화분보다 길쭉한 슬릿분이나 롱분에 심어주면 훨씬 잘 자랍니다."}, {"id": "rosemary", "name": "로즈마리", "english": "Salvia rosmarinus (Rosemary)", "aliases": ["허브 로즈마리", "바다의 이슬"], "category": "허브·꽃", "family": "꿀풀과 배암차즈기속", "difficulty": "보통", "badgeColor": "#5C6BC0", "summary": "스치기만 해도 상쾌한 솔향이 퍼지고 요리·방향제로도 쓰이는 사계절 상록 허브예요.", "sunlight": "강한 직사광선 필수 (하루 최소 4~6시간 이상 햇빛 + 바람)", "watering": "겉흙이 완전히 말랐을 때 화분 밑으로 물이 흐를 만큼 듬뿍 관수 (물 마름 체크 중요)", "tempAir": "10~25℃ · 통풍이 생명! (실내 밀폐 공간에서는 쉽게 말라 죽음)", "soil": "배양토 6 : 펄라이트·마사토 4 (배수 잘되는 토양)", "features": "다육이는 아니지만 베란다에서 제라늄과 함께 가장 많이 키우는 반려식물이에요. 가지를 잘라주면 곁가지가 풍성하게 자랍니다.", "seasonal": {"springFall": "가장 향이 짙고 쑥쑥 자라는 시기예요. 윗순을 따서 요리에 쓰면 수형도 예뻐져요.", "summer": "장마철 고온다습 + 통풍 부족이면 아랫잎부터 검게 타들어가요. 꼭 바람이 통하게 해주세요.", "winter": "서늘하고 밝은 베란다(영상 0~10℃)를 좋아해요. 너무 따뜻한 방 안보다는 시원한 창가가 낫습니다."}, "caution": "햇빛과 통풍이 부족한 실내에 두면 겉은 멀쩡해 보여도 속부터 바싹 말라 죽는 경우가 많아요. 창문 바로 앞 통풍 자리가 필수입니다."}];
+
+    // --- Korean Jamo & Chosung Decomposition Engine ---
+    const CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+    const JUNGSUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+    const JONGSUNG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+    const SPLIT_JONG = {
+      'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'
+    };
+    const SPLIT_JUNG = {
+      'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'
+    };
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().replace(/\s+/g, '');
+    }
+
+    function toJamo(str) {
+      let out = '';
+      for (const ch of normalizeText(str)) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          const idx = code - 0xAC00;
+          const cho = Math.floor(idx / 588);
+          const jung = Math.floor((idx % 588) / 28);
+          const jong = idx % 28;
+          out += CHOSUNG[cho];
+          const jv = JUNGSUNG[jung];
+          out += SPLIT_JUNG[jv] || jv;
+          if (jong > 0) {
+            const fv = JONGSUNG[jong];
+            out += SPLIT_JONG[fv] || fv;
+          }
+        } else {
+          out += SPLIT_JONG[ch] || SPLIT_JUNG[ch] || ch;
+        }
+      }
+      return out;
+    }
+
+    function toChosung(str) {
+      let out = '';
+      for (const ch of normalizeText(str)) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          out += CHOSUNG[Math.floor((code - 0xAC00) / 588)];
+        } else {
+          out += ch;
+        }
+      }
+      return out;
+    }
+
+    function isOnlyChosung(str) {
+      const s = normalizeText(str);
+      return s.length > 0 && /^[ㄱ-ㅎ]+$/.test(s);
+    }
+
+    function scorePlantMatch(plant, rawQuery) {
+      const q = normalizeText(rawQuery);
+      if (!q) return 0;
+      const qJamo = toJamo(q);
+      const onlyCho = isOnlyChosung(q);
+
+      const candidates = [
+        { text: plant.name, weight: 100 },
+        ...(plant.aliases || []).map(a => ({ text: a, weight: 75 })),
+        { text: plant.english || '', weight: 60 },
+        { text: plant.category || '', weight: 40 }
+      ];
+
+      let best = 0;
+      for (const c of candidates) {
+        const norm = normalizeText(c.text);
+        const jamo = toJamo(c.text);
+        const cho = toChosung(c.text);
+
+        if (norm === q) best = Math.max(best, c.weight + 50);
+        else if (norm.startsWith(q)) best = Math.max(best, c.weight + 40);
+        else if (jamo.startsWith(qJamo)) best = Math.max(best, c.weight + 35);
+        else if (norm.includes(q)) best = Math.max(best, c.weight + 25);
+        else if (jamo.includes(qJamo)) best = Math.max(best, c.weight + 20);
+        else if (onlyCho && cho.startsWith(q)) best = Math.max(best, c.weight + 30);
+        else if (onlyCho && cho.includes(q)) best = Math.max(best, c.weight + 15);
+      }
+      return best;
+    }
+
+    // --- State & LocalStorage ---
+    const STORAGE_KEYS = {
+      FAVS: 'dayuk_favs_v1',
+      LOGS: 'dayuk_water_logs_v1',
+      MEMOS: 'dayuk_memos_v1',
+      CUSTOM: 'dayuk_custom_plants_v1'
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let basePlants = [...DEFAULT_PLANTS];
+    let customPlants = loadJSON(STORAGE_KEYS.CUSTOM, []);
+    let favIds = new Set(loadJSON(STORAGE_KEYS.FAVS, []));
+    let waterLogs = loadJSON(STORAGE_KEYS.LOGS, {});
+    let memos = loadJSON(STORAGE_KEYS.MEMOS, {});
+    let activeCategory = '전체';
+    let currentPlantId = null;
+
+    function getAllPlants() {
+      return [...customPlants, ...basePlants];
+    }
+
+    function saveFavs() {
+      localStorage.setItem(STORAGE_KEYS.FAVS, JSON.stringify([...favIds]));
+    }
+    function saveLogs() {
+      localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(waterLogs));
+    }
+    function saveMemos() {
+      localStorage.setItem(STORAGE_KEYS.MEMOS, JSON.stringify(memos));
+    }
+    function saveCustomPlants() {
+      localStorage.setItem(STORAGE_KEYS.CUSTOM, JSON.stringify(customPlants));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function formatWaterElapsed(isoDate) {
+      if (!isoDate) return null;
+      const d = new Date(isoDate);
+      const today = new Date();
+      const d0 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const diff = Math.round((t0 - d0) / 86400000);
+      const dateStr = `${d.getMonth() + 1}/${d.getDate()}`;
+      if (diff <= 0) return `오늘 물 줌 (${dateStr})`;
+      return `D+${diff}일 전 (${dateStr})`;
+    }
+
+    // --- Seasonal Banner ---
+    function renderSeasonBanner() {
+      const month = new Date().getMonth() + 1;
+      let emoji = '🌱', title = '', desc = '';
+      if (month >= 6 && month <= 8) {
+        emoji = '☔';
+        title = `${month}월 여름·장마철 주의`;
+        desc = '고온다습한 시기예요. 물 주는 횟수를 크게 줄이고, 통풍(선풍기·서큘레이터)과 한낮 차광을 최우선으로 챙겨주세요.';
+      } else if (month >= 11 || month <= 2) {
+        emoji = '❄️';
+        title = `${month}월 겨울철 한파·냉해 주의`;
+        desc = '대부분의 다육이는 영상 5℃ 이상 실내 창가가 안전해요. 물은 맑은 날 낮에 아주 가끔 소량만 주세요.';
+      } else if (month >= 3 && month <= 5) {
+        emoji = '🌸';
+        title = `${month}월 봄 성장기`;
+        desc = '뿌리가 깨어나고 분갈이하기 가장 좋은 계절이에요. 햇빛을 서서히 늘리고 잎 상태를 보며 물을 시작해 주세요.';
+      } else {
+        emoji = '🍁';
+        title = `${month}월 가을 물듦 시즌`;
+        desc = '큰 일교차와 햇빛으로 다육이가 가장 예쁘게 물드는 시기예요. 햇빛 좋은 자리에 두고 단단하게 다져보세요.';
+      }
+      document.getElementById('seasonBanner').innerHTML = `
+        <div class="season-emoji">${emoji}</div>
+        <div>
+          <div class="season-title">${title}</div>
+          <div class="season-desc">${desc}</div>
+        </div>
+      `;
+    }
+
+    // --- Category Chips ---
+    const CATEGORIES = ['전체', '내 화분 ♥', '국민다육', '하월시아', '아프리카·구근', '허브·꽃'];
+
+    function renderCategoryChips() {
+      const wrap = document.getElementById('categoryChips');
+      wrap.innerHTML = CATEGORIES.map(cat => `
+        <button class="chip ${activeCategory === cat ? 'active' : ''}" data-cat="${cat}">${cat}</button>
+      `).join('');
+      wrap.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryChips();
+          renderPlantGrid();
+        });
+      });
+    }
+
+    // --- Plant Grid ---
+    function renderPlantGrid() {
+      const query = document.getElementById('searchInput').value.trim();
+      let list = getAllPlants();
+
+      if (activeCategory === '내 화분 ♥') {
+        list = list.filter(p => favIds.has(p.id));
+      } else if (activeCategory !== '전체') {
+        list = list.filter(p => p.category === activeCategory);
+      }
+
+      if (query) {
+        list = list
+          .map(p => ({ plant: p, score: scorePlantMatch(p, query) }))
+          .filter(x => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .map(x => x.plant);
+      }
+
+      document.getElementById('listTitle').textContent = query ? `'${query}' 검색 결과` : activeCategory;
+      document.getElementById('listCount').textContent = `${list.length}종`;
+
+      const grid = document.getElementById('plantGrid');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            ${activeCategory === '내 화분 ♥'
+              ? '아직 등록된 내 화분이 없어요.<br>식물을 눌러 ♥ 버튼을 누르면 여기에 모여요!'
+              : '찾는 식물이 아직 목록에 없어요.<br>오른쪽 위 <b>+ 추가</b> 버튼으로 바로 등록해 보세요!'}
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const isFav = favIds.has(p.id);
+        const waterStr = formatWaterElapsed(waterLogs[p.id]);
+        const aliasText = (p.aliases && p.aliases.length) ? p.aliases.slice(0, 2).join(' · ') : (p.english || p.category);
+        return `
+          <article class="plant-card" data-id="${p.id}">
+            <div>
+              <div class="card-top">
+                <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+                  <span class="color-dot" style="background:${p.badgeColor || '#4B7456'}"></span>
+                  <div class="card-name">${escapeHtml(p.name)}</div>
+                </div>
+                ${isFav ? '<span class="fav-mini">❤️</span>' : ''}
+              </div>
+              <div class="card-alias">${escapeHtml(aliasText)}</div>
+            </div>
+            <div>
+              <div class="card-badges">
+                <span class="badge">${escapeHtml(p.category)}</span>
+                <span class="badge diff-${p.difficulty}">${escapeHtml(p.difficulty)}</span>
+              </div>
+              ${waterStr ? `<div class="water-pill">💧 ${waterStr}</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.plant-card').forEach(card => {
+        card.addEventListener('click', () => openDetail(card.dataset.id));
+      });
+    }
+
+    // --- Autocomplete ---
+    function renderAutocomplete(query) {
+      const box = document.getElementById('autocompleteList');
+      if (!query.trim()) {
+        box.classList.remove('show');
+        return;
+      }
+      const matches = getAllPlants()
+        .map(p => ({ plant: p, score: scorePlantMatch(p, query) }))
+        .filter(x => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 7);
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="auto-empty">일치하는 식물이 없어요. <b>+ 추가</b>로 직접 등록할 수 있어요.</div>`;
+      } else {
+        box.innerHTML = matches.map(({ plant: p }) => `
+          <div class="auto-item" data-id="${p.id}">
+            <div class="auto-left">
+              <span class="color-dot" style="background:${p.badgeColor || '#4B7456'}"></span>
+              <div style="min-width:0;">
+                <div class="auto-name">${escapeHtml(p.name)}</div>
+                <div class="auto-sub">${escapeHtml((p.aliases || []).join(', ') || p.english || '')}</div>
+              </div>
+            </div>
+            <span class="auto-cat">${escapeHtml(p.category)}</span>
+          </div>
+        `).join('');
+        box.querySelectorAll('.auto-item').forEach(item => {
+          item.addEventListener('click', () => {
+            box.classList.remove('show');
+            openDetail(item.dataset.id);
+          });
+        });
+      }
+      box.classList.add('show');
+    }
+
+    // --- Detail View ---
+    function openDetail(plantId) {
+      const plant = getAllPlants().find(p => p.id === plantId);
+      if (!plant) return;
+      currentPlantId = plantId;
+
+      const isFav = favIds.has(plant.id);
+      const isCustom = customPlants.some(p => p.id === plant.id);
+      const waterText = formatWaterElapsed(waterLogs[plant.id]) || '아직 물 준 기록이 없어요';
+      const memoVal = memos[plant.id] || '';
+
+      const detail = document.getElementById('detailView');
+      detail.innerHTML = `
+        <div class="back-bar">
+          <button class="back-btn" id="backToListBtn">← 목록으로</button>
+          <button class="fav-btn ${isFav ? 'active' : ''}" id="toggleFavBtn">
+            ${isFav ? '❤️ 내 화분' : '🤍 내 화분 등록'}
+          </button>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="hero-dot" style="background:${plant.badgeColor || '#4B7456'}"></span>
+            <h2 class="hero-title">${escapeHtml(plant.name)}</h2>
+          </div>
+          ${plant.english ? `<div class="hero-eng">${escapeHtml(plant.english)} ${plant.family ? '· ' + escapeHtml(plant.family) : ''}</div>` : ''}
+          <div class="card-badges">
+            <span class="badge">${escapeHtml(plant.category)}</span>
+            <span class="badge diff-${plant.difficulty}">난이도 ${escapeHtml(plant.difficulty)}</span>
+          </div>
+          ${(plant.aliases && plant.aliases.length) ? `
+            <div class="alias-chips">
+              ${plant.aliases.map(a => `<span class="alias-chip">#${escapeHtml(a)}</span>`).join('')}
+            </div>
+          ` : ''}
+          <p class="hero-summary">${escapeHtml(plant.summary || '')}</p>
+        </div>
+
+        <div class="pot-card">
+          <div class="pot-row">
+            <div>
+              <div class="pot-status">💧 ${waterText}</div>
+              <div class="pot-sub">물 준 날과 화분 메모는 내 폰에 자동 저장돼요</div>
+            </div>
+            <button class="water-btn" id="markWaterBtn">오늘 물 줬어요</button>
+          </div>
+          <textarea class="memo-input" id="plantMemoInput" rows="2" placeholder="내 화분 메모 (예: 토분 10cm, 남향 창가, 잎꽂이 중)">${escapeHtml(memoVal)}</textarea>
+        </div>
+
+        <div class="care-grid">
+          <div class="care-box">
+            <div class="care-label">☀️ 햇빛</div>
+            <div class="care-val">${escapeHtml(plant.sunlight || '-')}</div>
+          </div>
+          <div class="care-box">
+            <div class="care-label">💧 물주기</div>
+            <div class="care-val">${escapeHtml(plant.watering || '-')}</div>
+          </div>
+          <div class="care-box">
+            <div class="care-label">🌬️ 온도·통풍</div>
+            <div class="care-val">${escapeHtml(plant.tempAir || '-')}</div>
+          </div>
+          <div class="care-box">
+            <div class="care-label">🪴 흙 배합</div>
+            <div class="care-val">${escapeHtml(plant.soil || '-')}</div>
+          </div>
+        </div>
+
+        ${plant.features ? `
+          <div class="info-card">
+            <h3>✨ 핵심 특징</h3>
+            <p>${escapeHtml(plant.features)}</p>
+          </div>
+        ` : ''}
+
+        ${plant.seasonal ? `
+          <div class="info-card">
+            <h3>🗓️ 계절별 관리 팁</h3>
+            <div class="season-list">
+              <div class="season-row">
+                <strong>🌸 봄 · 🍁 가을</strong>
+                <span>${escapeHtml(plant.seasonal.springFall || '-')}</span>
+              </div>
+              <div class="season-row">
+                <strong>☀️ 여름 (장마·폭염)</strong>
+                <span>${escapeHtml(plant.seasonal.summer || '-')}</span>
+              </div>
+              <div class="season-row">
+                <strong>❄️ 겨울 (한파·월동)</strong>
+                <span>${escapeHtml(plant.seasonal.winter || '-')}</span>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${plant.caution ? `
+          <div class="info-card caution-card">
+            <h3>⚠️ 실패 방지 주의사항</h3>
+            <p>${escapeHtml(plant.caution)}</p>
+          </div>
+        ` : ''}
+
+        ${isCustom ? `<button class="delete-custom-btn" id="deleteCustomBtn">직접 추가한 이 식물 삭제하기</button>` : ''}
+      `;
+
+      document.getElementById('homeView').style.display = 'none';
+      detail.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('backToListBtn').addEventListener('click', closeDetail);
+
+      document.getElementById('toggleFavBtn').addEventListener('click', () => {
+        if (favIds.has(plant.id)) {
+          favIds.delete(plant.id);
+          showToast('내 화분에서 뺐어요');
+        } else {
+          favIds.add(plant.id);
+          showToast('내 화분에 등록했어요 ❤️');
+        }
+        saveFavs();
+        openDetail(plant.id);
+      });
+
+      document.getElementById('markWaterBtn').addEventListener('click', () => {
+        waterLogs[plant.id] = new Date().toISOString();
+        saveLogs();
+        if (!favIds.has(plant.id)) {
+          favIds.add(plant.id);
+          saveFavs();
+        }
+        showToast('오늘 물 주기 기록 완료! 💧');
+        openDetail(plant.id);
+      });
+
+      const memoEl = document.getElementById('plantMemoInput');
+      memoEl.addEventListener('input', () => {
+        memos[plant.id] = memoEl.value;
+        saveMemos();
+      });
+
+      if (isCustom) {
+        document.getElementById('deleteCustomBtn').addEventListener('click', () => {
+          if (confirm(`'${plant.name}' 항목을 삭제할까요?`)) {
+            customPlants = customPlants.filter(p => p.id !== plant.id);
+            saveCustomPlants();
+            showToast('식물을 삭제했어요');
+            closeDetail();
+          }
+        });
+      }
+    }
+
+    function closeDetail() {
+      currentPlantId = null;
+      document.getElementById('detailView').classList.remove('active');
+      document.getElementById('homeView').style.display = 'block';
+      renderPlantGrid();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // --- Event Bindings ---
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', () => {
+      const val = searchInput.value;
+      clearSearchBtn.classList.toggle('show', val.length > 0);
+      renderAutocomplete(val);
+      if (!currentPlantId) renderPlantGrid();
+    });
+
+    searchInput.addEventListener('focus', () => {
+      if (searchInput.value.trim()) renderAutocomplete(searchInput.value);
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const first = document.querySelector('#autocompleteList .auto-item');
+        if (first) {
+          document.getElementById('autocompleteList').classList.remove('show');
+          openDetail(first.dataset.id);
+          searchInput.blur();
+        }
+      }
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearchBtn.classList.remove('show');
+      document.getElementById('autocompleteList').classList.remove('show');
+      if (!currentPlantId) renderPlantGrid();
+      searchInput.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-box')) {
+        document.getElementById('autocompleteList').classList.remove('show');
+      }
+    });
+
+    document.getElementById('brandHomeBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearchBtn.classList.remove('show');
+      document.getElementById('autocompleteList').classList.remove('show');
+      activeCategory = '전체';
+      renderCategoryChips();
+      closeDetail();
+    });
+
+    // Add Plant Modal
+    const addModal = document.getElementById('addModal');
+    const openModal = () => addModal.classList.add('show');
+    const closeModal = () => addModal.classList.remove('show');
+
+    document.getElementById('openAddModalBtn').addEventListener('click', openModal);
+    document.getElementById('closeAddModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelAddBtn').addEventListener('click', closeModal);
+    addModal.addEventListener('click', (e) => { if (e.target === addModal) closeModal(); });
+
+    document.getElementById('addPlantForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      if (!name) return;
+      const aliases = document.getElementById('fAliases').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const newPlant = {
+        id: 'custom-' + Date.now(),
+        name,
+        english: '',
+        aliases,
+        category: document.getElementById('fCategory').value,
+        family: '직접 추가한 식물',
+        difficulty: document.getElementById('fDifficulty').value,
+        badgeColor: '#4B7456',
+        summary: document.getElementById('fSummary').value.trim() || '직접 등록한 나만의 식물이에요.',
+        sunlight: document.getElementById('fSunlight').value.trim() || '밝은 햇빛과 통풍',
+        watering: document.getElementById('fWatering').value.trim() || '겉흙이 완전히 마른 뒤 관수',
+        tempAir: document.getElementById('fTempAir').value.trim() || '10~25℃ · 통풍 양호',
+        soil: document.getElementById('fSoil').value.trim() || '마사토 7 : 배양토 3',
+        features: '',
+        seasonal: null,
+        caution: document.getElementById('fCaution').value.trim() || ''
+      };
+
+      customPlants.unshift(newPlant);
+      saveCustomPlants();
+      favIds.add(newPlant.id);
+      saveFavs();
+
+      e.target.reset();
+      closeModal();
+      showToast(`'${name}' 추가 완료!`);
+      openDetail(newPlant.id);
+    });
+
+    // Export JSON (for GitHub/Python reuse)
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const dataStr = JSON.stringify(getAllPlants(), null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'plants.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('plants.json 파일로 저장했어요!');
+    });
+
+    // Load external plants.json if served over HTTP/HTTPS (GitHub Pages / Vercel)
+    async function init() {
+      renderSeasonBanner();
+      renderCategoryChips();
+      renderPlantGrid();
+
+      try {
+        const res = await fetch('./plants.json', { cache: 'no-cache' });
+        if (res.ok) {
+          const remote = await res.json();
+          if (Array.isArray(remote) && remote.length > 0) {
+            basePlants = remote;
+            if (!currentPlantId) renderPlantGrid();
+          }
+        }
+      } catch {
+        // Fallback to embedded DEFAULT_PLANTS silently
+      }
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
