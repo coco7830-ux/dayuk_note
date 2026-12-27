@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dayuk-note-v2';
+const CACHE_NAME = 'dayuk-note-v3';
 const PRECACHE_URLS = [
   './',
   './index.html',

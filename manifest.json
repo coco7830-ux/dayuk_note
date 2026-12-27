@@ -1,13 +1,13 @@
 {
   "name": "다육수첩",
   "short_name": "다육수첩",
-  "description": "나만의 다육이·식물 검색 및 관리 수첩",
+  "description": "나만의 감성 다육·반려식물 관리 수첩",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F2F9F4",
-  "theme_color": "#F2F9F4",
+  "background_color": "#FAF7F0",
+  "theme_color": "#FAF7F0",
   "icons": [
     {
       "src": "./assets/icon-192.png",
