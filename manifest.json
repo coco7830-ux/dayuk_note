@@ -1,7 +1,7 @@
 {
-  "name": "다육수첩",
-  "short_name": "다육수첩",
-  "description": "나만의 감성 다육·반려식물 관리 수첩",
+  "name": "새싹노트",
+  "short_name": "새싹노트",
+  "description": "나만의 다육·반려식물 관리 노트",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
